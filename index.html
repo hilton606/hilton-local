@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Hilton Deliveries</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:white;
+}
+
+/* IMAGE PROMO */
+
+.promo-container{
+position:relative;
+}
+
+.promo{
+width:100%;
+display:block;
+}
+
+/* zones clic */
+
+.zone{
+position:absolute;
+cursor:pointer;
+}
+
+.login1{top:4%;left:5%;width:38%;height:6%;}
+.open{top:4%;right:5%;width:45%;height:6%;}
+.search{top:38%;left:5%;width:90%;height:8%;}
+.login2{top:50%;left:5%;width:40%;height:6%;}
+.location{top:50%;right:5%;width:40%;height:6%;}
+
+/* contenu */
+
+.content{
+padding:20px;
+}
+
+.section{
+display:flex;
+align-items:center;
+margin-bottom:40px;
+}
+
+.section img{
+width:120px;
+margin-right:20px;
+}
+
+h2{
+margin:0;
+font-size:26px;
+}
+
+p{
+color:#444;
+line-height:1.4;
+}
+
+.btn{
+color:#ff2b00;
+font-weight:bold;
+text-decoration:none;
+display:inline-block;
+margin-top:10px;
+font-size:18px;
+}
+
+.center{
+text-align:center;
+margin-top:40px;
+}
+
+.center img{
+width:260px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PROMO -->
+
+<div class="promo-container">
+
+<img class="promo" src="promo.jpg">
+
+<div class="zone login1" onclick="window.location.href='login.html'"></div>
+<div class="zone open" onclick="openApp()"></div>
+<div class="zone search" onclick="search()"></div>
+<div class="zone login2" onclick="window.location.href='login.html'"></div>
+<div class="zone location" onclick="geo()"></div>
+
+</div>
+
+<!-- DASHER -->
+
+<div class="content">
+
+<div class="section">
+
+<img src="livreur.png">
+
+<div>
+
+<h2>Devenez un Livreur</h2>
+
+<p>
+Devenez livreur, gagnez de l'argent et travaillez selon vos horaires.
+Inscrivez-vous en quelques minutes.
+</p>
+
+<a class="btn" onclick="alert('Inscription livreur')">
+Commencez à gagner 
+</a>
+
+</div>
+</div>
+
+<!-- MARCHAND -->
+
+<div class="section">
+
+<img src="merchant.png">
+
+<div>
+
+<h2>Devenez marchand</h2>
+
+<p>
+Attirez de nouveaux clients et augmentez vos ventes.
+0 % de commission pendant 15 jours.
+</p>
+
+<a class="btn" onclick="alert('Inscription marchand')">
+Inscrivez-vous à Hilton Deliveries 
+</a>
+
+</div>
+</div>
+
+<!-- RESTAURANTS -->
+
+<style>
+
+.restaurants{
+background:#fff3ef;
+padding:30px 20px;
+}
+
+.restaurants img{
+width:100%;
+border-radius:10px;
+margin-bottom:20px;
+}
+
+.restaurants h2{
+font-size:28px;
+margin-bottom:10px;
+}
+
+.restaurants h3{
+font-size:22px;
+margin-top:20px;
+}
+
+.restaurants p{
+color:#333;
+line-height:1.5;
+}
+
+.red-btn{
+background:#eb1700;
+color:white;
+border:none;
+padding:14px 25px;
+border-radius:25px;
+font-size:16px;
+font-weight:bold;
+margin-top:20px;
+display:inline-block;
+cursor:pointer;
+}
+
+</style>
+
+<div class="restaurants">
+
+<img src="restaurants.jpg">
+
+<h2>Tout ce dont vous rêvez,<br> livré à domicile.</h2>
+
+<h3>Vos restaurants locaux préférés</h3>
+
+<p>
+Faites-vous livrer une part de pizza ou la pizza entière,
+ou allez chercher des nouilles sautées maison chez le restaurant chinois
+à emporter que vous aviez envie d'essayer.
+</p>
+
+<button class="red-btn" onclick="search()">
+Trouver des restaurants
+</button>
+
+</div>
+
+<style>
+
+.neighborhood{
+padding:30px 20px;
+background:#fff;
+}
+
+.neighborhood h2{
+text-align:center;
+margin-bottom:20px;
+}
+
+/* tabs */
+
+.tabs{
+display:flex;
+border-bottom:2px solid #eee;
+margin-bottom:20px;
+}
+
+.tab{
+flex:1;
+text-align:center;
+padding:10px;
+cursor:pointer;
+color:#999;
+}
+
+.tab.active{
+color:black;
+border-bottom:3px solid black;
+font-weight:bold;
+}
+
+/* lists */
+
+.list{
+display:none;
+}
+
+.list.active{
+display:block;
+}
+
+.list div{
+padding:8px 0;
+font-size:18px;
+border-bottom:1px solid #f0f0f0;
+}
+
+</style>
+
+<div class="neighborhood">
+
+<h2>Tirez davantage de votre quartier</h2>
+
+<div class="tabs">
+<div class="tab active" onclick="showTab(0)">Principales quartiers</div>
+<div class="tab" onclick="showTab(1)">Cuisines de pointe</div>
+<div class="tab" onclick="showTab(2)">Chaînes de haut de gamme</div>
+</div>
+
+<!-- QUARTIER -->
+
+<div class="list active">
+
+<div>Ouaga 2000</div>
+<div>Koulouba</div>
+<div>Cissin</div>
+<div>Saaba</div>
+<div>Nagrin</div>
+<div>Zone du bois</div>
+<div>Zone 1</div>
+<div>Karpala</div>
+<div>Tanguin</div>
+<div>Tampouy</div>
+<div>Garguin</div>
+<div>kouba</div>
+<div>Balkuy</div>
+<div>Koubri</div>
+<div>Tanlalguin</div>
+
+</div>
+
+<!-- CUISINES -->
+
+<div class="list">
+
+<div>Pizza</div>
+<div>Cuisine chinoise</div>
+<div>Sushi</div>
+<div>Café</div>
+<div>Cuisine thaïlandaise</div>
+<div>Déjeuner</div>
+<div>Fruit de mer</div>
+<div>Cuisine indienne</div>
+<div>Dessert</div>
+<div>Burgers</div>
+<div>Cuisine asiatique</div>
+<div>Cuisine italienne</div>
+<div>Nourriture végétalienne</div>
+<div>Sandwichs</div>
+<div>Restaurants</div>
+
+</div>
+
+<!-- CHAINES -->
+
+<div class="list">
+
+<div>Dunkin'</div>
+<div>Wingstop</div>
+<div>Wendy's</div>
+<div>Cuisine Popeyes Louisiane</div>
+<div>Burger King</div>
+<div>Walgreens</div>
+<div>Chick-fil-A</div>
+<div>Métro</div>
+<div>Taco Bell</div>
+<div>McDonald's</div>
+<div>Dollar General</div>
+<div>Chipotle Mexican Grill</div>
+<div>Starbucks</div>
+<div>7-Eleven</div>
+<div>Panda Express</div>
+
+</div>
+
+</div>
+
+<script>
+
+function showTab(i){
+
+let tabs=document.querySelectorAll('.tab');
+let lists=document.querySelectorAll('.list');
+
+tabs.forEach(t=>t.classList.remove('active'));
+lists.forEach(l=>l.classList.remove('active'));
+
+tabs[i].classList.add('active');
+lists[i].classList.add('active');
+
+}
+
+</script>
+
+<style>
+.footer{
+background:#111;
+color:white;
+padding:50px 20px;
+text-align:center;
+font-family:Arial;
+}
+
+.footer h3{
+margin-top:40px;
+}
+
+.footer div{
+padding:6px 0;
+opacity:.8;
+}
+
+.social img{
+width:40px;
+margin:10px;
+}
+
+.app img{
+width:180px;
+margin:12px auto;
+display:block;
+}
+
+.lang{
+margin:25px auto;
+background:#222;
+padding:10px 20px;
+border-radius:30px;
+display:inline-flex;
+align-items:center;
+gap:10px;
+}
+
+.lang img{
+width:20px;
+}
+
+.small{
+font-size:13px;
+opacity:.6;
+margin-top:30px;
+line-height:1.4;
+}
+</style>
+
+<div class="footer">
+
+<h3>Laissez-nous vous aider</h3>
+<div>Détails du compte</div>
+<div>Historique des commandes</div>
+<div>Aide</div>
+
+<h3>Faire des affaires</h3>
+<div>Devenez partenaire</div>
+<div>Devenez commerçant</div>
+<div>Livraison pour entreprises</div>
+
+<div class="social">
+<img src="facebook.png">
+<img src="whatsapp.png">
+<img src="tiktok.png">
+</div>
+
+<div class="lang">
+<img src="globe.png">
+Français
+</div>
+
+<h3>Catégories populaires</h3>
+
+<div>Alcool</div>
+<div>Épicerie</div>
+<div>Beauté</div>
+<div>Pharmacie</div>
+<div>Fleurs</div>
+
+<div class="app">
+<img src="appstore.png">
+<img src="googleplay.png">
+</div>
+
+<h3>Apprenez à nous connaître</h3>
+
+<div>À propos</div>
+<div>Carrières</div>
+<div>Blog</div>
+<div>Cartes-cadeaux</div>
+<div>Promotions</div>
+
+<div class="small">
+Conditions d'utilisation • Confidentialité<br>
+Ne vendez ni ne partagez mes informations personnelles<br><br>
+© 2026 Hilton Local
+</div>
+
+</div>
